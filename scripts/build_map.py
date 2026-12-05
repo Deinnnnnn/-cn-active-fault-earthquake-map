@@ -69,7 +69,14 @@ DEFAULT_MAJOR_MAG = 4.7
 DEFAULT_START_YEAR = 1900
 
 # 本地持久化断层库目录（避免每次运行重复下载 7.6 MB 断库）
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _resolve_root_dir():
+    """返回运行根目录：打包为 exe 时指向 exe 所在目录，源码运行时指向仓库根目录。"""
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(os.path.abspath(sys.executable))
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+ROOT_DIR = _resolve_root_dir()
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 LOCAL_FAULT_PATH = os.path.join(DATA_DIR, "CN-faults.gmt")
 LOCAL_FAULT_META = os.path.join(DATA_DIR, "CN-faults.meta.json")
@@ -2596,8 +2603,20 @@ def _age_rank(code):
 
 # --------------------------------------------------------------- HTML 生成
 # HTML 模板外置到 scripts/template.html，便于单独调整版式与样式。
-TEMPLATE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                             "template.html")
+def _resolve_template_path():
+    """定位 HTML 成果模板：兼容源码运行与 PyInstaller 解包目录。"""
+    local_tpl = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")
+    if os.path.isfile(local_tpl):
+        return local_tpl
+    meipass = getattr(sys, "_MEIPASS", "")
+    if meipass:
+        bundled = os.path.join(meipass, "scripts", "template.html")
+        if os.path.isfile(bundled):
+            return bundled
+    return local_tpl
+
+
+TEMPLATE_PATH = _resolve_template_path()
 
 
 def _load_template():
@@ -3604,8 +3623,8 @@ def run_pipeline(args):
     }
 
 
-def main():
-    args = parse_args()
+def main(argv=None):
+    args = parse_args(argv)
     res = run_pipeline(args)
     stats = res["stats"]
     meta = res["eng_meta"]

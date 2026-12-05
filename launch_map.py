@@ -5,14 +5,21 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import traceback
 import webbrowser
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-ROOT_DIR = Path(__file__).resolve().parent
-WEB_SCRIPT = ROOT_DIR / "scripts" / "web_app.py"
-BUILD_SCRIPT = ROOT_DIR / "scripts" / "build_map.py"
+IS_FROZEN = bool(getattr(sys, "frozen", False))
+APP_DIR = Path(sys.executable).resolve().parent if IS_FROZEN else Path(__file__).resolve().parent
+BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", APP_DIR))
+SCRIPTS_DIR = BUNDLE_DIR / "scripts"
+WEB_SCRIPT = SCRIPTS_DIR / "web_app.py"
+BUILD_SCRIPT = SCRIPTS_DIR / "build_map.py"
+
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 
 def prompt_text(label: str, default: str = "", required: bool = False) -> str:
@@ -50,9 +57,8 @@ def run_cli_interactive() -> int:
     major_mag = prompt_text("历史强震阈值 (M≥)", default="4.7")
     start_year = prompt_text("起始年份", default="1900")
 
-    out_dir = ROOT_DIR / "outputs" / f"{city}_map"
-    cmd = [
-        sys.executable, "-B", str(BUILD_SCRIPT),
+    out_dir = APP_DIR / "outputs" / f"{city}_map"
+    build_argv = [
         city, "--mode", "engineering",
         "--eq-radius", eq_radius,
         "--fault-radius", flt_radius,
@@ -62,14 +68,22 @@ def run_cli_interactive() -> int:
         "--offline", "--out", str(out_dir),
     ]
     if province:
-        cmd.extend(["--province", province])
+        build_argv.extend(["--province", province])
     if lon and lat:
-        cmd.extend(["--lon", lon, "--lat", lat, "--coord-crs", coord_crs])
+        build_argv.extend(["--lon", lon, "--lat", lat, "--coord-crs", coord_crs])
 
     print("\n正在查询数据并生成分布图...\n")
-    proc = subprocess.run(cmd, cwd=str(ROOT_DIR))
-    if proc.returncode != 0:
-        return proc.returncode
+    if IS_FROZEN:
+        import build_map as bm
+
+        rc = bm.main(build_argv)
+        if rc != 0:
+            return rc
+    else:
+        cmd = [sys.executable, "-B", str(BUILD_SCRIPT), *build_argv]
+        proc = subprocess.run(cmd, cwd=str(APP_DIR))
+        if proc.returncode != 0:
+            return proc.returncode
 
     html_files = sorted(out_dir.glob("*.html"))
     if html_files:
@@ -82,19 +96,33 @@ def run_cli_interactive() -> int:
     return 0
 
 
-def main() -> int:
-    if "--cli" in sys.argv:
+def main(argv=None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if "--cli" in args:
         code = run_cli_interactive()
         input("\n按回车键退出...")
         return code
 
-    proc = subprocess.run([sys.executable, "-B", str(WEB_SCRIPT)], cwd=str(ROOT_DIR))
+    if IS_FROZEN:
+        import web_app
+
+        return web_app.main(args)
+
+    proc = subprocess.run([sys.executable, "-B", str(WEB_SCRIPT), *args], cwd=str(APP_DIR))
     return proc.returncode
 
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
+        exit_code = main()
+        if IS_FROZEN and exit_code:
+            input("\n程序异常退出，按回车键关闭窗口...")
+        sys.exit(exit_code)
     except KeyboardInterrupt:
         print("\n已退出。")
         sys.exit(0)
+    except Exception:
+        traceback.print_exc()
+        if IS_FROZEN:
+            input("\n启动失败，按回车键关闭窗口...")
+        sys.exit(1)

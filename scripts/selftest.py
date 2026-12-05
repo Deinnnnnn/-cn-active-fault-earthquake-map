@@ -3378,5 +3378,50 @@ class TestEngineeringMode(unittest.TestCase):
                 web_app._FAULT_CACHE.update(orig_cache)
 
 
+class TestExePackagingSupport(unittest.TestCase):
+    """验证独立 exe 启动器相关的冻结路径解析与打包命令构造。"""
+
+    def test_resolve_root_dir_frozen_uses_executable_dir(self):
+        with tempfile.TemporaryDirectory() as td:
+            fake_exe = os.path.join(td, "SeismicFaultWorkbench.exe")
+            with mock.patch.object(sys, "frozen", True, create=True), \
+                 mock.patch.object(sys, "executable", fake_exe):
+                self.assertEqual(
+                    os.path.normcase(bm._resolve_root_dir()),
+                    os.path.normcase(td),
+                )
+
+    def test_resolve_template_path_frozen_meipass(self):
+        with tempfile.TemporaryDirectory() as td:
+            scripts_dir = os.path.join(td, "scripts")
+            os.makedirs(scripts_dir, exist_ok=True)
+            tpl = os.path.join(scripts_dir, "template.html")
+            with open(tpl, "w", encoding="utf-8") as fh:
+                fh.write("<html></html>")
+            with mock.patch.object(bm.os.path, "isfile", side_effect=lambda p: os.path.normcase(p) == os.path.normcase(tpl)), \
+                 mock.patch.object(sys, "_MEIPASS", td, create=True):
+                self.assertEqual(
+                    os.path.normcase(bm._resolve_template_path()),
+                    os.path.normcase(tpl),
+                )
+
+    def test_build_exe_command_includes_template_and_modules(self):
+        import build_exe
+        from pathlib import Path
+
+        cmd = build_exe.build_pyinstaller_cmd(
+            "python",
+            dist_dir=Path("dist_out"),
+            work_dir=Path("work_out"),
+            spec_dir=Path("spec_out"),
+        )
+        self.assertIn("--onefile", cmd)
+        self.assertIn("web_app", cmd)
+        self.assertIn("build_map", cmd)
+        self.assertIn("boundary_datav", cmd)
+        self.assertTrue(any("template.html" in part for part in cmd))
+        self.assertTrue(cmd[-1].endswith("launch_map.py"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

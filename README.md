@@ -2,7 +2,7 @@
 
 > **前置提示（Vibe Coding 生成声明）**
 >
-> 本项目的二次开发与工程化改造主要通过 **Vibe Coding**（AI 辅助编程）协作生成并经单元测试验证。尽管已针对关键算法与边界条件编写了 232 项自动化测试，正式工程应用前仍请务必结合规范与专业判断复核输出结果。
+> 本项目的二次开发与工程化改造主要通过 **Vibe Coding**（AI 辅助编程）协作生成并经单元测试验证。尽管已针对关键算法与边界条件编写了 235 项自动化测试，正式工程应用前仍请务必结合规范与专业判断复核输出结果。
 
 > **项目来源与二次开发说明**
 >
@@ -36,19 +36,32 @@
 
 ## 快速开始
 
-### 环境要求
+### 方式 A：Windows 免安装一键启动（`.exe` 启动器，推荐）
+
+如果你不熟悉 Python 或只想**双击一个启动器直接运行**：
+
+1. 前往本仓库 **[Releases 页面](https://github.com/Deinnnnnn/-cn-active-fault-earthquake-map/releases/latest)** 下载最新的 **`SeismicFaultWorkbench.exe`**（约 9 MB，内置独立运行时，**无需安装 Python**）。
+2. 将 `SeismicFaultWorkbench.exe` 放到任意新建文件夹中，**直接双击运行**即可自动启动本地 Web 工作台并在浏览器打开界面。
+3. 首次运行会在 `.exe` 同级目录自动创建 `data/`（持久化断层库与报告模板）与 `outputs/`（生成的地图与结果文件）；关闭黑色控制台窗口即停止服务。
+4. 如需以终端交互模式运行，可在同级目录终端执行 `.\SeismicFaultWorkbench.exe --cli`。
+
+---
+
+### 方式 B：从源码运行（Python 3.10+）
+
+#### 环境要求
 
 - **Python**：3.10+（已在 Windows `Python 3.13.15` 验证，命令示例使用 `py -3.13` 或 `python`；Linux / macOS 可使用 `python3 -B`）
 - **第三方包**：无（纯标准库；建议加上 `-B` 参数以防生成 `__pycache__`）
 
-### 获取代码
+#### 获取代码
 
 ```bash
 git clone https://github.com/Deinnnnnn/-cn-active-fault-earthquake-map.git
 cd -cn-active-fault-earthquake-map
 ```
 
-### 1. 启动本地 Web 工作台（推荐）
+#### 1. 启动本地 Web 工作台
 
 ```bash
 py -3.13 -B launch_map.py
@@ -104,6 +117,15 @@ py -3.13 -B scripts/build_map.py 合肥 --province 安徽 --mode city --out ./ou
 | `--no-boundary` | 关 | 不叠加参考行政边界 |
 | `--scope` | `radius`（工程）/ `city`（城市） | 地震统计口径 |
 
+### 4. 本地自行打包单文件 `.exe`
+
+```bash
+py -3.13 -m pip install pyinstaller
+py -3.13 -B scripts/build_exe.py
+```
+
+打包完成后会在项目根目录生成可直接双击运行的 `SeismicFaultWorkbench.exe`（GitHub 仓库亦通过 `.github/workflows/release-exe.yml` 在发布 `v*` 标签时自动构建并上传至 Releases）。
+
 ---
 
 ## 项目结构与架构说明（二次开发指南）
@@ -112,9 +134,11 @@ py -3.13 -B scripts/build_map.py 合肥 --province 安徽 --mode city --out ./ou
 
 ```text
 cn-engineering-seismic-fault-workbench/
-├── launch_map.py              # 启动入口：默认拉起 web_app.py；--cli 走终端交互
+├── .github/workflows/
+│   └── release-exe.yml        # GitHub Actions：打 v* 标签时自动构建并发布 Windows exe
+├── launch_map.py              # 启动入口（同时作为 exe 打包入口）：默认拉起 web_app；--cli 走终端交互
 ├── README.md                  # 项目主文档
-├── .gitignore                 # 忽略 data/、outputs/、__pycache__ 等运行产物
+├── .gitignore                 # 忽略 data/、outputs/、*.exe、__pycache__ 等运行与打包产物
 ├── data/                      # [运行期生成，不入库]
 │   ├── CN-faults.gmt          # 本地持久化 CAFDv2023 断层库
 │   ├── CN-faults.meta.json    # 断层库版本/时间/段数/sha256_16 元信息
@@ -124,8 +148,9 @@ cn-engineering-seismic-fault-workbench/
     ├── web_app.py             # 本地 Web 工作台服务端 + 内嵌 WORKBENCH_HTML 前端
     ├── build_map.py           # 核心引擎：定位、多源取数融合、距离评估、HTML 构建
     ├── boundary_datav.py      # DataV 行政区划索引、地名匹配、坐标反查区县与边界
+    ├── build_exe.py           # 一键打包 Windows 单文件独立启动器（PyInstaller）
     ├── template.html          # 成果交互地图前端模板（__PLACEHOLDER__ 替换）
-    ├── selftest.py            # 自动化单元测试套件（232 项）
+    ├── selftest.py            # 自动化单元测试套件（235 项）
     └── pack.py                # 原版打包脚本（含 3 条历史防回归测试引用）
 ```
 
@@ -205,7 +230,7 @@ cn-engineering-seismic-fault-workbench/
 
 ## 自检与测试
 
-运行全量单元测试（共 **232 项**，零联网依赖，覆盖坐标转换、度分秒解析、多源去重边界、CENC 时间/距离过滤、无效断层库防护、CSV 表头校验、HTML 占位与 GeoJSON 导出逻辑等）：
+运行全量单元测试（共 **235 项**，零联网依赖，覆盖坐标转换、度分秒解析、多源去重边界、CENC 时间/距离过滤、无效断层库防护、CSV 表头校验、HTML 占位、GeoJSON 导出与 exe 打包路径逻辑等）：
 
 ```bash
 py -3.13 -B scripts/selftest.py

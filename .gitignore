@@ -25,3 +25,9 @@ data/
 outputs/
 *_map/
 test_*/
+
+# Local executable build artifacts (distributed via GitHub Releases)
+*.exe
+*.spec
+build/
+dist/

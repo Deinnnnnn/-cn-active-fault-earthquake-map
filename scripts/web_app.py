@@ -23,13 +23,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 sys.dont_write_bytecode = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import boundary_datav  # noqa: E402
 import build_map as bm  # noqa: E402
 
+ROOT_DIR = bm.ROOT_DIR
 OUTPUT_ROOT = os.path.join(ROOT_DIR, "outputs")
 REPORT_TMPL_PATH = os.path.join(bm.DATA_DIR, "report_template.json")
 _QUERY_LOCK = threading.Lock()
@@ -2088,11 +2088,11 @@ def pick_free_port(preferred=8765):
     return 8765
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description="启动工程地震与活动断裂查询本地 Web 工作台")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     os.makedirs(OUTPUT_ROOT, exist_ok=True)
     port = pick_free_port(args.port)
