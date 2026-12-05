@@ -1,5 +1,12 @@
 # cn-engineering-seismic-fault-workbench · 工程周边 历史地震与活动断裂查询工作台
 
+> [!TIP]
+> **只想直接使用软件？直接下载单个 `.exe` 即可，不用下载整个源码仓库！**
+>
+> 如果你不打算修改代码或二次开发，**无需克隆/下载本仓库源码，也无需安装 Python**：
+> - 前往 **[Releases 下载页](https://github.com/Deinnnnnn/-cn-active-fault-earthquake-map/releases/latest)**（或点此直链下载：**[SeismicFaultWorkbench.exe](https://github.com/Deinnnnnn/-cn-active-fault-earthquake-map/releases/latest/download/SeismicFaultWorkbench.exe)**，约 9.7 MB）。
+> - 该单个 `.exe` 已完整打包全部前后端程序与 Python 运行环境，放入任意文件夹**直接双击即可运行**（首次查询会自动在同级目录创建 `data/` 与 `outputs/`）。
+
 > **前置提示（Vibe Coding 生成声明）**
 >
 > 本项目的二次开发与工程化改造主要通过 **Vibe Coding**（AI 辅助编程）协作生成并经单元测试验证。尽管已针对关键算法与边界条件编写了 235 项自动化测试，正式工程应用前仍请务必结合规范与专业判断复核输出结果。
@@ -36,13 +43,13 @@
 
 ## 快速开始
 
-### 方式 A：Windows 免安装一键启动（`.exe` 启动器，推荐）
+### 方式 A：Windows 免安装一键启动（`.exe` 启动器，普通用户推荐）
 
-如果你不熟悉 Python 或只想**双击一个启动器直接运行**：
+**如果只是日常使用（非二次开发），只需要这 1 个 `.exe` 文件即可，不需要下载仓库里的任何源码文件：**
 
-1. 前往本仓库 **[Releases 页面](https://github.com/Deinnnnnn/-cn-active-fault-earthquake-map/releases/latest)** 下载最新的 **`SeismicFaultWorkbench.exe`**（约 9 MB，内置独立运行时，**无需安装 Python**）。
+1. 前往本仓库 **[Releases 页面](https://github.com/Deinnnnnn/-cn-active-fault-earthquake-map/releases/latest)**（或直接下载 **[SeismicFaultWorkbench.exe](https://github.com/Deinnnnnn/-cn-active-fault-earthquake-map/releases/latest/download/SeismicFaultWorkbench.exe)**，约 9.7 MB，已内置完整程序本体与独立 Python 运行时，**无需安装 Python**）。
 2. 将 `SeismicFaultWorkbench.exe` 放到任意新建文件夹中，**直接双击运行**即可自动启动本地 Web 工作台并在浏览器打开界面。
-3. 首次运行会在 `.exe` 同级目录自动创建 `data/`（持久化断层库与报告模板）与 `outputs/`（生成的地图与结果文件）；关闭黑色控制台窗口即停止服务。
+3. 首次运行/查询会在 `.exe` 同级目录自动创建 `data/`（持久化断层库与报告模板）与 `outputs/`（生成的地图与结果文件）；关闭黑色控制台窗口即停止服务。
 4. 如需以终端交互模式运行，可在同级目录终端执行 `.\SeismicFaultWorkbench.exe --cli`。
 
 ---
