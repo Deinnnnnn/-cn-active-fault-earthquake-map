@@ -1,5 +1,9 @@
 # cn-engineering-seismic-fault-workbench · 工程周边 历史地震与活动断裂查询工作台
 
+> **前置提示（Vibe Coding 生成声明）**
+>
+> 本项目的二次开发与工程化改造主要通过 **Vibe Coding**（AI 辅助编程）协作生成并经单元测试验证。尽管已针对关键算法与边界条件编写了 232 项自动化测试，正式工程应用前仍请务必结合规范与专业判断复核输出结果。
+
 > **项目来源与二次开发说明**
 >
 > 本项目基于开源项目 **[chwang9/cn-active-fault-earthquake-map](https://github.com/chwang9/cn-active-fault-earthquake-map)**（`v1.4.0` / commit `77654b5`，城市活动断层与历史地震可视化）进行二次开发与工程化改造。  
@@ -206,6 +210,14 @@ cn-engineering-seismic-fault-workbench/
 ```bash
 py -3.13 -B scripts/selftest.py
 ```
+
+---
+
+## 致谢
+
+- 感谢上游项目 **[chwang9/cn-active-fault-earthquake-map](https://github.com/chwang9/cn-active-fault-earthquake-map)** 提供的优质基础实现与断层/地震可视化框架。
+- 感谢 **Google Antigravity（AGY）** 与 **OpenAI Codex** 在本项目 Vibe Coding 开发、架构重构、测试补全与文档整理过程中提供的核心编码助力。
+- （顺便吐槽一句 **OpenAI**：Codex 工具本身确实能干，但 OpenAI 那越来越封闭的路线、动不动降智限流、朝令夕改的额度与定价吃相是真让人血压飙升——工具值得致谢，OpenAI 该骂还得骂。）
 
 ---
 
