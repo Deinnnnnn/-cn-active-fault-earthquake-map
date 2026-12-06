@@ -16,7 +16,12 @@
 > 本项目基于开源项目 **[chwang9/cn-active-fault-earthquake-map](https://github.com/chwang9/cn-active-fault-earthquake-map)**（`v1.4.0` / commit `77654b5`，城市活动断层与历史地震可视化）进行二次开发与工程化改造（二次开发署名：**香香鲜奶包**）。  
 > 面向**岩土工程勘察与场地地震资料初筛**场景（参考《工程勘察通用规范》GB 55017—2021 第 6.1.3 条、《工程场地地震安全性评价》GB 17741—2025 第 5.1.1 条及第 5.2.1 b) 条），将原“按行政区划裁剪的城市展示工具”扩展为**零第三方 Python 依赖的本地 Web 选点工作台 + 多源地震融合 + 全新世断裂距精确评估 + 报告文本/表格生成工具**。
 
----
+## 使用界面
+<img width="2552" height="1284" alt="image" src="https://github.com/user-attachments/assets/3f7fe07a-9ced-4a1c-9b5c-dad85fb9e812" />
+<img width="2552" height="1284" alt="image" src="https://github.com/user-attachments/assets/6a0d9fdb-bcb7-4653-a59f-1c228926dd88" />
+
+
+
 
 ## 核心特性与工程口径
 
