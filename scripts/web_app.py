@@ -191,7 +191,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>区域地震与活动断裂工程查询工作台</title>
+<title>区域地震与活动断裂工程查询工作台 · 香香鲜奶包</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -258,6 +258,8 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
   }
   .brand h1{margin:0;font-size:17px;font-weight:700;letter-spacing:.3px;color:#fff;line-height:1.3}
   .brand h1 em{font-style:normal;color:var(--accent)}
+  .brand-sub{margin-top:4px;font-size:11.5px;color:var(--dim2);letter-spacing:.3px}
+  .brand-sub b{color:var(--dim);font-weight:600}
   .side-body{padding:0 14px;display:flex;flex-direction:column;gap:11px}
 
   /* ============ 顶部导航栏 ============ */
@@ -684,6 +686,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
         </span>
       </div>
       <h1>区域地震与<em>活动断裂</em>查询</h1>
+      <div class="brand-sub">工程化改造 · <b>香香鲜奶包</b></div>
     </div>
 
     <div class="side-body">
@@ -2100,6 +2103,7 @@ def main(argv=None):
     url = "http://127.0.0.1:%d/" % port
     print("=" * 56)
     print("  区域地震与活动断裂工程查询工作台已启动")
+    print("  二次开发署名: 香香鲜奶包")
     print("  访问地址: %s" % url)
     print("  关闭本窗口即可停止服务 (Ctrl+C 退出)")
     print("=" * 56)

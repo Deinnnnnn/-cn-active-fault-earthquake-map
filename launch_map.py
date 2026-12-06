@@ -44,6 +44,7 @@ def prompt_text(label: str, default: str = "", required: bool = False) -> str:
 def run_cli_interactive() -> int:
     print("=" * 56)
     print("  工程地震与活动断裂查询 - 终端快捷模式")
+    print("  二次开发署名：香香鲜奶包")
     print("  提示：坐标默认按 WGS84 / CGCS2000 解析")
     print("=" * 56)
     print()

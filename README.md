@@ -9,11 +9,11 @@
 
 > **前置提示（Vibe Coding 生成声明）**
 >
-> 本项目的二次开发与工程化改造主要通过 **Vibe Coding**（AI 辅助编程）协作生成并经单元测试验证。尽管已针对关键算法与边界条件编写了 235 项自动化测试，正式工程应用前仍请务必结合规范与专业判断复核输出结果。
+> 本项目的二次开发与工程化改造主要通过 **Vibe Coding**（AI 辅助编程）协作生成并经单元测试验证。尽管已针对关键算法与边界条件编写了 236 项自动化测试，正式工程应用前仍请务必结合规范与专业判断复核输出结果。
 
 > **项目来源与二次开发说明**
 >
-> 本项目基于开源项目 **[chwang9/cn-active-fault-earthquake-map](https://github.com/chwang9/cn-active-fault-earthquake-map)**（`v1.4.0` / commit `77654b5`，城市活动断层与历史地震可视化）进行二次开发与工程化改造。  
+> 本项目基于开源项目 **[chwang9/cn-active-fault-earthquake-map](https://github.com/chwang9/cn-active-fault-earthquake-map)**（`v1.4.0` / commit `77654b5`，城市活动断层与历史地震可视化）进行二次开发与工程化改造（二次开发署名：**香香鲜奶包**）。  
 > 面向**岩土工程勘察与场地地震资料初筛**场景（参考《工程勘察通用规范》GB 55017—2021 第 6.1.3 条、《工程场地地震安全性评价》GB 17741—2025 第 5.1.1 条及第 5.2.1 b) 条），将原“按行政区划裁剪的城市展示工具”扩展为**零第三方 Python 依赖的本地 Web 选点工作台 + 多源地震融合 + 全新世断裂距精确评估 + 报告文本/表格生成工具**。
 
 ---
@@ -157,7 +157,7 @@ cn-engineering-seismic-fault-workbench/
     ├── boundary_datav.py      # DataV 行政区划索引、地名匹配、坐标反查区县与边界
     ├── build_exe.py           # 一键打包 Windows 单文件独立启动器（PyInstaller）
     ├── template.html          # 成果交互地图前端模板（__PLACEHOLDER__ 替换）
-    ├── selftest.py            # 自动化单元测试套件（235 项）
+    ├── selftest.py            # 自动化单元测试套件（236 项）
     └── pack.py                # 原版打包脚本（含 3 条历史防回归测试引用）
 ```
 
@@ -237,7 +237,7 @@ cn-engineering-seismic-fault-workbench/
 
 ## 自检与测试
 
-运行全量单元测试（共 **235 项**，零联网依赖，覆盖坐标转换、度分秒解析、多源去重边界、CENC 时间/距离过滤、无效断层库防护、CSV 表头校验、HTML 占位、GeoJSON 导出与 exe 打包路径逻辑等）：
+运行全量单元测试（共 **236 项**，零联网依赖，覆盖坐标转换、度分秒解析、多源去重边界、CENC 时间/距离过滤、无效断层库防护、CSV 表头校验、HTML 占位、GeoJSON 导出与 exe 打包路径逻辑等）：
 
 ```bash
 py -3.13 -B scripts/selftest.py

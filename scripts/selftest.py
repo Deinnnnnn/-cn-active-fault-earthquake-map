@@ -3422,6 +3422,18 @@ class TestExePackagingSupport(unittest.TestCase):
         self.assertTrue(any("template.html" in part for part in cmd))
         self.assertTrue(cmd[-1].endswith("launch_map.py"))
 
+    def test_author_signature_non_intrusive(self):
+        """验证前端界面署名已挂载，且打印页隐藏个人 ID、正式报告模板保持纯净。"""
+        import web_app
+
+        self.assertIn("香香鲜奶包", web_app.WORKBENCH_HTML)
+        self.assertNotIn("香香鲜奶包", web_app.DEFAULT_REPORT_NOTES)
+        self.assertNotIn("香香鲜奶包", web_app.DEFAULT_REPORT_BODY)
+        with open(bm.TEMPLATE_PATH, encoding="utf-8") as fh:
+            tpl = fh.read()
+        self.assertIn("香香鲜奶包", tpl)
+        self.assertIn(".foot .author-sign", tpl)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
